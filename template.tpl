@@ -349,6 +349,13 @@ ___TEMPLATE_PARAMETERS___
         "help": "Select \u0027product\u0027 if the IDs in \u0027contents\u0027 parameter refer to individual products. Choose \u0027product_group\u0027 if the IDs refer to groups of products."
       }
     ]
+  },
+  {
+    "type": "TEXT",
+    "name": "eventId",
+    "displayName": "Event ID",
+    "simpleValueType": true,
+    "help": "If you use both Globo Pixel and Events API to send events, you can set up an Event ID to deduplicate events from both sources."
   }
 ]
 
@@ -515,6 +522,7 @@ const main = () => {
   pixelData.browserId = getBrowserId();
   pixelData.gadvId = getGadvId();
   pixelData.pixelClientId = data.pixelClientId;
+  pixelData.eventId = data.eventId;
   pixelData.actionType = data.actionType;
   pixelData.actionUUID = generateUUID();
   pixelData.actionTs = getTimestampMillis();
@@ -532,6 +540,7 @@ const main = () => {
   var valueFieldNumber = makeNumber(data.value);
   if (valueFieldNumber) {
     pixelData.value = valueFieldNumber;
+    pixelData.price = valueFieldNumber;
   } else if (data.value && ! valueFieldNumber){
     log("[WARN] Value invalid. Must be an integer, float, or convertible string. Received:", data.value);
   }
