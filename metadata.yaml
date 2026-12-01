@@ -1,6 +1,10 @@
 homepage: "https://github.com/globoi/horizon-gtm-pixel-template/tree/main"
 documentation: "https://github.com/globoi/horizon-gtm-pixel-template/blob/main/README.md"
 versions:
+  - sha: a4a2f7abbf2aba33587b6e7cc164834c67306358
+    changeNotes:
+      Version 1.3.0
+      Added field event ID
   - sha: 544325bf78d670917cf7a0612e24ad5312d6cab5
     changeNotes:
       Version 1.2.0
